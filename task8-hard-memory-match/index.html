@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Memory Match Pro — a polished card-matching game with difficulties, themes, hints and best scores." />
+    <meta name="theme-color" content="#0f0c29" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('devlab:memory:prefs') || '{}').theme || 'dark'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d28d9'/%3E%3Crect x='6' y='7' width='9' height='13' rx='2' fill='white'/%3E%3Crect x='17' y='12' width='9' height='13' rx='2' fill='%23f0abfc'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Memory Match Pro · DevLab</title>
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="brand__logo" aria-hidden="true">🧠</span>
+          <div>
+            <h1>Memory Match <span>Pro</span></h1>
+            <p>Find every pair in as few moves as possible.</p>
+          </div>
+        </div>
+        <div class="header__tools">
+          <button type="button" class="icon-btn" id="sound-btn" aria-pressed="true" aria-label="Sound" title="Sound">🔊</button>
+          <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle colour theme" title="Theme">🌗</button>
+        </div>
+      </header>
+
+      <section class="setup" aria-label="Game settings">
+        <div class="setup__group">
+          <span class="setup__label" id="difficulty-label">Difficulty</span>
+          <div class="seg" role="radiogroup" aria-labelledby="difficulty-label" id="difficulty"></div>
+        </div>
+        <div class="setup__group">
+          <span class="setup__label" id="deck-label">Card deck</span>
+          <div class="seg" role="radiogroup" aria-labelledby="deck-label" id="deck"></div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Statistics">
+        <div class="stat"><span class="stat__label">Moves</span><span class="stat__value" id="moves">0</span></div>
+        <div class="stat"><span class="stat__label">Pairs</span><span class="stat__value"><span id="pairs">0</span>/<span id="pairs-total">8</span></span></div>
+        <div class="stat"><span class="stat__label">Time</span><span class="stat__value" id="time">00:00</span></div>
+        <div class="stat"><span class="stat__label">Score</span><span class="stat__value" id="score">0</span></div>
+        <div class="stat stat--best"><span class="stat__label">Best</span><span class="stat__value" id="best">—</span></div>
+      </section>
+
+      <div class="progress" role="progressbar" aria-label="Pairs found" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+        <span id="progress-bar"></span>
+      </div>
+
+      <section class="board" id="board" role="grid" aria-label="Cards. Use arrow keys to move and Enter to flip." aria-live="off"></section>
+      <p class="sr-only" id="announcer" aria-live="polite"></p>
+
+      <div class="controls">
+        <button type="button" class="btn btn--primary" id="new-btn">New game</button>
+        <button type="button" class="btn btn--ghost" id="hint-btn">
+          💡 Hint <span class="badge" id="hints-left">3</span>
+        </button>
+      </div>
+      <p class="tip">Keyboard: <kbd>←↑→↓</kbd> move · <kbd>Enter</kbd> flip · <kbd>H</kbd> hint · <kbd>N</kbd> new game</p>
+    </main>
+
+    <dialog class="modal" id="victory" aria-labelledby="victory-title">
+      <div class="modal__body">
+        <div class="modal__stars" id="stars" aria-hidden="true"></div>
+        <h2 id="victory-title">Fantastic!</h2>
+        <p id="victory-text">You matched every pair.</p>
+        <dl class="modal__stats" id="victory-stats"></dl>
+        <div class="badges" id="badges"></div>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--primary" id="again-btn" autofocus>Play again</button>
+          <button type="button" class="btn btn--ghost" id="close-btn">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="footer">DevLab · Task 8 (Hard) — Memory Match Pro</footer>
+
+    <script src="js/game.js"></script>
+  </body>
+</html>

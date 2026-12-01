@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ShadowForge — a visual CSS box-shadow generator with multi-layer shadows, presets and one-click export." />
+    <meta name="theme-color" content="#0d1017" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e1b4b'/%3E%3Crect x='10' y='10' width='14' height='14' rx='3' fill='%23000' opacity='.45'/%3E%3Crect x='7' y='7' width='14' height='14' rx='3' fill='%23a78bfa'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>ShadowForge — CSS Box-Shadow Generator · DevLab</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true"></span>
+        <div>
+          <h1>ShadowForge</h1>
+          <p>Craft beautiful, layered CSS shadows</p>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <button type="button" class="btn btn--ghost" id="share-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+          Copy link
+        </button>
+        <button type="button" class="btn btn--ghost" id="reset-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- ================================ LAYERS + CONTROLS ================================ -->
+      <section class="panel controls" aria-labelledby="controls-title">
+        <div class="panel__head">
+          <h2 id="controls-title">Layers</h2>
+          <button type="button" class="btn btn--small" id="add-layer">+ Add layer</button>
+        </div>
+        <ol class="layers" id="layers" aria-label="Shadow layers"></ol>
+
+        <div class="divider"></div>
+
+        <h2 class="panel__title">Layer <span id="layer-number">1</span> settings</h2>
+        <form id="layer-form" class="sliders" autocomplete="off">
+          <div class="slider" data-key="x">
+            <label for="ctl-x">Horizontal offset</label>
+            <input type="number" class="num" aria-label="Horizontal offset value" data-for="x" />
+            <input id="ctl-x" type="range" min="-100" max="100" step="1" name="x" />
+          </div>
+          <div class="slider" data-key="y">
+            <label for="ctl-y">Vertical offset</label>
+            <input type="number" class="num" aria-label="Vertical offset value" data-for="y" />
+            <input id="ctl-y" type="range" min="-100" max="100" step="1" name="y" />
+          </div>
+          <div class="slider" data-key="blur">
+            <label for="ctl-blur">Blur radius</label>
+            <input type="number" class="num" aria-label="Blur value" data-for="blur" min="0" />
+            <input id="ctl-blur" type="range" min="0" max="150" step="1" name="blur" />
+          </div>
+          <div class="slider" data-key="spread">
+            <label for="ctl-spread">Spread</label>
+            <input type="number" class="num" aria-label="Spread value" data-for="spread" />
+            <input id="ctl-spread" type="range" min="-60" max="60" step="1" name="spread" />
+          </div>
+          <div class="slider" data-key="opacity">
+            <label for="ctl-opacity">Opacity</label>
+            <input type="number" class="num" aria-label="Opacity value" data-for="opacity" min="0" max="100" />
+            <input id="ctl-opacity" type="range" min="0" max="100" step="1" name="opacity" />
+          </div>
+
+          <div class="row">
+            <label class="color-field" for="ctl-color">
+              <span>Colour</span>
+              <span class="color-field__input">
+                <input id="ctl-color" type="color" name="color" />
+                <input type="text" id="ctl-color-text" aria-label="Colour hex value" maxlength="7" spellcheck="false" />
+              </span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" name="inset" />
+              <span class="toggle__track" aria-hidden="true"></span>
+              Inset
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================================ PREVIEW ================================ -->
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <div class="panel__head">
+          <h2 id="preview-title">Preview</h2>
+          <div class="preview-opts">
+            <label class="mini-color" title="Background">
+              <span class="sr-only">Background colour</span>
+              <input type="color" id="bg-color" value="#f1f5f9" />
+            </label>
+            <label class="mini-color" title="Box">
+              <span class="sr-only">Box colour</span>
+              <input type="color" id="box-color" value="#ffffff" />
+            </label>
+            <label class="mini-range">
+              <span>Radius</span>
+              <input type="range" id="radius" min="0" max="120" value="24" />
+            </label>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="box" id="box">
+            <span>Hover me</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ OUTPUT ================================ -->
+      <section class="panel output" aria-labelledby="output-title">
+        <div class="panel__head">
+          <h2 id="output-title">Code</h2>
+          <div class="tabs" role="tablist" aria-label="Output format">
+            <button type="button" role="tab" aria-selected="true" data-format="css">CSS</button>
+            <button type="button" role="tab" aria-selected="false" data-format="tailwind">Tailwind</button>
+          </div>
+        </div>
+        <pre class="code" id="code" tabindex="0"><code id="code-text"></code></pre>
+        <button type="button" class="btn btn--primary btn--block" id="copy-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy code
+        </button>
+
+        <div class="divider"></div>
+
+        <h2 class="panel__title">Presets</h2>
+        <form class="save-form" id="save-form">
+          <label for="preset-name" class="sr-only">Preset name</label>
+          <input id="preset-name" type="text" maxlength="24" placeholder="Name this shadow…" />
+          <button type="submit" class="btn btn--small">Save</button>
+        </form>
+        <div class="presets" id="presets"></div>
+      </section>
+    </main>
+
+    <footer class="footer">DevLab · Task 8 — ShadowForge · Your presets are stored locally in this browser</footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DevLab — nine front-end internship projects." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <title>DevLab · Projects</title>
+    <style>
+      *{box-sizing:border-box}
+      body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#eef0f8;background:radial-gradient(900px 500px at 20% -10%,rgba(139,92,246,.25),transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(236,72,153,.15),transparent 60%),#0a0b14;-webkit-font-smoothing:antialiased}
+      main{width:min(1180px,100% - 32px);margin:0 auto;padding:72px 0 48px}
+      header{text-align:center;margin-bottom:48px}
+      h1{margin:0;font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;letter-spacing:-.04em;background:linear-gradient(110deg,#fff,#c4b5fd 50%,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+      header p{margin:12px auto 0;max-width:560px;color:#a5a9c2;font-size:1.05rem;line-height:1.6}
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+      .card{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:linear-gradient(160deg,hsla(var(--h),80%,60%,.12),rgba(255,255,255,.02) 60%);color:inherit;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
+      .card:hover,.card:focus-visible{transform:translateY(-4px);border-color:hsla(var(--h),80%,65%,.6);outline:none}
+      .card__emoji{display:grid;place-items:center;width:52px;height:52px;margin-bottom:6px;border-radius:15px;font-size:1.6rem;background:hsla(var(--h),80%,60%,.18)}
+      .card__meta{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--h),85%,75%)}
+      .card h2{margin:0;font-size:1.25rem;letter-spacing:-.02em}
+      .card p{margin:0;flex:1;color:#a5a9c2;line-height:1.55;font-size:.93rem}
+      .card__cta{margin-top:10px;font-weight:600;font-size:.88rem}
+      footer{margin-top:48px;text-align:center;color:#6b6f88;font-size:.85rem}
+      code{padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.08)}
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>DevLab</h1>
+        <p>Nine front-end projects from the DevLab internship — responsive, accessible and production-ready.</p>
+      </header>
+      <section class="grid">
+      <a class="card" href="task1-comment-thread/" style="--h:250">
+        <span class="card__emoji" aria-hidden="true">💬</span>
+        <span class="card__meta">Task 1 · React + Vite</span>
+        <h2>Comment Thread</h2>
+        <p>A nested discussion thread with unlimited reply depth, voting, inline editing and local persistence.</p>
+        <span class="card__cta">npm run dev →</span>
+      </a>
+      <a class="card" href="task1-hard-dental-booking/" style="--h:195">
+        <span class="card__emoji" aria-hidden="true">🦷</span>
+        <span class="card__meta">Task 1 · Hard · React + Vite</span>
+        <h2>BrightSmile — Dental Booking Wizard</h2>
+        <p>A four-step appointment booking flow: choose a dentist, a service, a free slot on a real calendar, then confirm with validated contact details.</p>
+        <span class="card__cta">npm run dev →</span>
+      </a>
+      <a class="card" href="task2-quiz-app/index.html" style="--h:280">
+        <span class="card__emoji" aria-hidden="true">❓</span>
+        <span class="card__meta">Task 2 · Vanilla JS</span>
+        <h2>SAYN — Front-end Quiz</h2>
+        <p>A fast, accessible quiz on HTML, CSS and JavaScript with a timer, explanations, personal bests and an answer review.</p>
+        <span class="card__cta">Open live →</span>
+      </a>
+      <a class="card" href="task4-calculator/index.html" style="--h:25">
+        <span class="card__emoji" aria-hidden="true">🧮</span>
+        <span class="card__meta">Task 4 · Vanilla JS</span>
+        <h2>Calculator</h2>
+        <p>A precise, keyboard-friendly calculator with correct operator precedence, history and light/dark themes.</p>
+        <span class="card__cta">Open live →</span>
+      </a>
+      <a class="card" href="task5-3d-card/" style="--h:300">
+        <span class="card__emoji" aria-hidden="true">🃏</span>
+        <span class="card__meta">Task 5 · React + Vite</span>
+        <h2>Interactive 3D Cards</h2>
+        <p>Cards that tilt towards your pointer with real depth, moving light glare and layered parallax — plus a zero-JavaScript variant.</p>
+        <span class="card__cta">npm run dev →</span>
+      </a>
+      <a class="card" href="task6-hard-pink-pong/index.html" style="--h:330">
+        <span class="card__emoji" aria-hidden="true">🏓</span>
+        <span class="card__meta">Task 6 · Hard · Vanilla JS</span>
+        <h2>Pink Pong</h2>
+        <p>A neon take on classic Pong — two players on one keyboard or against an AI — with particles, screen shake and synthesized sound.</p>
+        <span class="card__cta">Open live →</span>
+      </a>
+      <a class="card" href="task7-theme-toggle/index.html" style="--h:230">
+        <span class="card__emoji" aria-hidden="true">🌗</span>
+        <span class="card__meta">Task 7 · Vanilla JS</span>
+        <h2>Theme Toggle</h2>
+        <p>A production-grade light / dark / system theme switcher, showcased on a responsive landing page for a fictional company.</p>
+        <span class="card__cta">Open live →</span>
+      </a>
+      <a class="card" href="task8-shadow-forge/index.html" style="--h:265">
+        <span class="card__emoji" aria-hidden="true">🎨</span>
+        <span class="card__meta">Task 8 · Vanilla JS</span>
+        <h2>ShadowForge</h2>
+        <p>A visual CSS `box-shadow` generator with multiple layers, presets, Tailwind export and shareable links.</p>
+        <span class="card__cta">Open live →</span>
+      </a>
+      <a class="card" href="task8-hard-memory-match/index.html" style="--h:290">
+        <span class="card__emoji" aria-hidden="true">🧠</span>
+        <span class="card__meta">Task 8 · Hard · Vanilla JS</span>
+        <h2>Memory Match Pro</h2>
+        <p>A polished card-matching game with three difficulties, four decks, hints, scoring and personal bests.</p>
+        <span class="card__cta">Open live →</span>
+      </a>
+      </section>
+      <footer>React projects: run <code>npm install &amp;&amp; npm run dev</code> inside the folder · MIT License</footer>
+    </main>
+  </body>
+</html>
