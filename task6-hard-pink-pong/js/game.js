@@ -277,6 +277,8 @@
   canvas.addEventListener('pointerdown', (e) => {
     const { x, y } = toLogical(e)
     const paddle = x < W / 2 ? p1 : settings.mode === 'pvp' ? p2 : p1
+    // Keep the first pointer in control until it releases the paddle.
+    if ([...pointers.values()].includes(paddle)) return
     pointers.set(e.pointerId, paddle)
     paddle.targetY = y - PADDLE.h / 2
     canvas.setPointerCapture(e.pointerId)
